@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Caffè Agnolo ADM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <h2>Login</h2>
+  <input type="text" id="user" placeholder="Usuário">
+  <input type="password" id="pass" placeholder="Senha">
+  <button onclick="login()">Entrar</button>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;">
+  <h1>Gestão Caffè Dell'Agnolo</h1>
+  <button onclick="logout()">Sair</button>
+
+  <!-- MENU -->
+  <div class="tabs">
+    <button onclick="mostrarAba('custos')">Custos</button>
+    <button onclick="mostrarAba('vendas')">Vendas</button>
+    <button onclick="mostrarAba('faturamento')">Faturamento</button>
+    <button onclick="mostrarAba('financeiro')">Caixinhas</button>
+  </div>
+
+  <!-- ================= CUSTOS ================= -->
+ <div id="custos" class="aba active">
+
+  <h2>CALCULO DE GASTO</h2>
+
+  <h3>Sabor da Roça</h3>
+  <input type="number" id="kgRoca" placeholder="KG usado">
+  <input type="number" id="valorKgRoca" placeholder="Valor por KG (R$)">
+
+  <h3>Outono</h3>
+  <input type="number" id="kgOutono" placeholder="KG usado">
+  <input type="number" id="valorKgOutono" placeholder="Valor por KG (R$)">
+
+  <hr>
+
+  <h2>📦 Embalagens (Geral)</h2>
+  <input type="number" id="valorEmbTotal" placeholder="Valor total pago (R$)">
+  <input type="number" id="qtdEmb" placeholder="Quantidade comprada">
+
+  <h2>🏷️ Adesivos (Geral)</h2>
+  <input type="number" id="valorAdesivoTotal" placeholder="Valor total pago (R$)">
+  <input type="number" id="qtdAdesivo" placeholder="Quantidade comprada">
+
+  <hr>
+
+  <h2>🍂 Canela (apenas Outono)</h2>
+  <input type="number" id="qtdCanelaTotal" placeholder="Quantidade total de canela (g)">
+  <input type="number" id="valorCanela" placeholder="Valor total pago (R$)">
+
+  <button onclick="calcularCustos()">Calcular Custos</button>
+
+  
+  <table id="tabelaCustos">
+    <tr>
+      <th>Tipo</th>
+      <th>Valor (R$)</th>
+    </tr>
+  </table>
+
+   <h3>Histórico de Cálculos</h3>
+
+<table id="historicoCustos">
+  <tr>
+    <th>Data</th>
+    <th>Roça</th>
+    <th>Outono</th>
+    <th>Ação</th>
+  </tr>
+</table>
+
+</div>
+
+  <!-- ================= VENDAS ================= -->
+  <div id="vendas" class="aba">
+    <h2>Vendas</h2>
+
+    <input type="date" id="data">
+    <input type="text" id="cliente" placeholder="Cliente">
+
+    <select id="produtoVenda">
+      <option>Sabor da Roça</option>
+      <option>Outono</option>
+    </select>
+
+    <input type="number" id="quantidade" placeholder="Quantidade">
+
+    <input type="number" id="valor" placeholder="Valor (R$)">
+
+    <button onclick="registrarVenda()">Registrar</button>
+
+    <h3>Resumo</h3>
+    <p>Sabor da Roça: <span id="roca">0</span></p>
+    <p>Outono: <span id="outono">0</span></p>
+
+    <table id="tabelaVendas">
+      <tr>
+        <th>Data</th>
+        <th>Cliente</th>
+        <th>Produto</th>
+        <th>Valor (R$)</th>
+        <th>Ação</th>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ================= FATURAMENTO ================= -->
+  <div id="faturamento" class="aba">
+    <h2>Faturamento</h2>
+
+    <p>Faturamento Bruto: R$ <span id="bruto">0</span></p>
+    <p>Custo dos Produtos Vendidos: R$ <span id="custosTotal">0</span></p>
+    <p><strong>Lucro Líquido: R$ <span id="lucro">0</span></strong></p>
+
+    <h3>Lucro por Produto</h3>
+    <p>Roça: R$ <span id="lucroRoca">0</span></p>
+    <p>Outono: R$ <span id="lucroOutono">0</span></p>
+  </div>
+
+<!-- ================= CAIXINHA ================= -->
+
+<div id="financeiro" class="aba">
+ <h3>Separação Financeira</h3>
+
+<table id="tabelaReposicao"></table>
+<table id="tabelaEmbalagem"></table>
+<table id="tabelaOferta"></table>
+<table id="tabelaLucroEmpresa"></table>
+
+<h3>Registrar Gasto</h3>
+
+<select id="tipoGasto">
+  <option value="reposicao">Reposição do Café</option>
+  <option value="embalagem">Embalagem</option>
+  <option value="oferta">Oferta da Semana</option>
+  <option value="lucro">Lucro da Empresa</option>
+</select>
+
+<input type="number" id="valorGasto" placeholder="Valor (R$)">
+
+<button onclick="registrarGasto()">Registrar Gasto</button>
+
+<h3>Histórico de Gastos</h3>
+
+<table id="tabelaGastos">
+  <tr>
+    <th>Data</th>
+    <th>Tipo</th>
+    <th>Valor</th>
+    <th>Ação</th>
+  </tr>
+</table>
+
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
