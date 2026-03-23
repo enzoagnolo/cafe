@@ -224,6 +224,168 @@ td {
   font-size: 26px;
   font-weight: bold;
   color: #fff;
+} 
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
+/* BODY */
+body {
+  background: #0f0f0f;
+  color: #fff;
+  padding: 10px;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* TITULOS */
+h1, h2 {
+  margin-bottom: 10px;
+}
+
+/* INPUTS */
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+
+/* BOTÃO */
+button {
+  background: #c67c4e;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* ABAS */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.tabs button {
+  flex: 1;
+  min-width: 120px;
+}
+
+/* ABAS CONTEÚDO */
+.aba {
+  display: none;
+}
+
+.aba.active {
+  display: block;
+}
+
+/* BOXES (CARDS) */
+.boxes {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+
+.box {
+  flex: 1;
+  min-width: 140px;
+  background: #1c1c1c;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* TABELAS */
+.table-container {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #333;
+}
+
+th {
+  background: #222;
+}
+
+/* MOBILE (IPHONE 13 ~ 390px) */
+@media (max-width: 430px) {
+
+  body {
+    padding: 8px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  input, select, button {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .tabs button {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .box {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 6px;
+  }
+}
+
+/* EXTRA SMALL (TELAS MUITO PEQUENAS) */
+@media (max-width: 360px) {
+  .box {
+    font-size: 14px;
+  }
+
+  table {
+    font-size: 11px;
+  }
+}
 }

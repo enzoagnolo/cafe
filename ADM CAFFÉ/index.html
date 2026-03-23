@@ -5,6 +5,7 @@
   <title>Caffè Agnolo ADM</title>
   <link rel="stylesheet" href="style.css">
 </head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <body>
 
 <!-- LOGIN -->
@@ -60,12 +61,10 @@
   <button onclick="calcularCustos()">Calcular Custos</button>
 
   
-  <table id="tabelaCustos">
-    <tr>
-      <th>Tipo</th>
-      <th>Valor (R$)</th>
-    </tr>
-  </table>
+ <div class="resultados-custos">
+  <p>Custo Unitário Roça: <span id="gastoRoca">R$ 0.00</span></p>
+  <p>Custo Unitário Outono: <span id="gastoOutono">R$ 0.00</span></p>
+</div>
 
    <h3>Histórico de Cálculos</h3>
 
